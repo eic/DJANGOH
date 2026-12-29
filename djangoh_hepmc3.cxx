@@ -230,7 +230,12 @@ void open() {
   if (hshepm_.ihepmc == 2) {
     name += ".hepmc3.tree.root";
     // HepMC3 loads its ROOT library here, so DJANGOH does not have to link to ROOT.
-    writer = std::make_shared<WriterPlugin>(name, "libHepMC3rootIO.so", "newWriterRootTreefile", run);
+#ifdef __APPLE__
+    const std::string library = "libHepMC3rootIO.dylib";
+#else
+    const std::string library = "libHepMC3rootIO.so";
+#endif
+    writer = std::make_shared<WriterPlugin>(name, library, "newWriterRootTreefile", run);
   } else {
     name += ".hepmc3";
     writer = std::make_shared<WriterAscii>(name, run);
